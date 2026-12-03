@@ -174,3 +174,10 @@ ATF_PATH ?= hardware/nvidia/t210/arm-trusted-firmware
 
 PRODUCT_PACKAGES += \
     WifiOverlay
+
+# NVIDIA's proprietary files (vendor/nvidia): by default a missing one stops the build. A device
+# that uses none of them, built without that tree, sets this to true.
+TARGET_FOSTER_SKIP_MISSING_NVIDIA_FILES ?= false
+ifeq ($(TARGET_FOSTER_SKIP_MISSING_NVIDIA_FILES),true)
+PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(filter vendor/nvidia/%,$(call word-colon,1,$(f))),$(if $(wildcard $(call word-colon,1,$(f))),$(f)),$(f)))
+endif
