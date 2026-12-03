@@ -176,7 +176,10 @@ void vendor_set_sku(tegra_init *ti)
 	else if (ti->is_model("odin") || ti->is_model("modin") || ti->is_model("fric") || ti->is_model("vali"))
 		ti->property_set("ro.boot.product.vendor.sku", "nx");
 	else if (ti->is_model("dragon"))
-		ti->property_set("ro.boot.product.vendor.sku", "dragon");
+		// The vendor service (init_tegra) may not set ro.boot.* properties: init_tegra.rc copies
+		// ro.vendor.lineage.tegra.sku over, as for oem_key1. Recovery sets it directly.
+		ti->property_set(ti->vendor_context() ? "ro.vendor.lineage.tegra.sku"
+		                                      : "ro.boot.product.vendor.sku", "dragon");
         else if (ti->is_model("baracus"))
                 ti->property_set("ro.boot.product.vendor.sku", "baracus");
 }
