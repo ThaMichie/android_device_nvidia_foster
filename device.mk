@@ -27,6 +27,7 @@ TARGET_TEGRA_MODELS := $(shell awk -F, '/tegra_init::devices/{ f = 1; next } /};
 TARGET_KERNEL_VERSION ?= 6.18
 TARGET_TEGRA_ETHERNET        ?= true
 TARGET_TEGRA_NVIDIA_FEATURES ?= true
+TARGET_TEGRA_AUDIO_LOW_LATENCY ?= true
 TARGET_LIGHT_HAL      ?= tegra
 
 include device/nvidia/t210-common/t210.mk
@@ -97,8 +98,10 @@ PRODUCT_COPY_FILES += \
     device/nvidia/foster/initfiles/init.recovery.foster_common.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.foster_common.rc
 
 # Permissions
+ifeq ($(TARGET_TEGRA_AUDIO_LOW_LATENCY),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
+endif
 ifeq ($(TARGET_TEGRA_ETHERNET),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml
