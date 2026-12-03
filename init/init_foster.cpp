@@ -169,16 +169,26 @@ void vendor_set_usb_product_ids(tegra_init *ti)
 		ti->property_set(id.first, id.second);
 }
 
+static void set_vendor_sku(tegra_init *ti, const std::string &sku)
+{
+	// The vendor_init service (init_tegra) may not set ro.boot.* properties;
+	// init_tegra.rc copies ro.vendor.lineage.tegra.sku over, as for oem_key1.
+	if (ti->vendor_context())
+		ti->property_set("ro.vendor.lineage.tegra.sku", sku);
+	else
+		ti->property_set("ro.boot.product.vendor.sku", sku);
+}
+
 void vendor_set_sku(tegra_init *ti)
 {
 	if (ti->is_model("loki_e_base") || ti->is_model("loki_e_lte") || ti->is_model("loki_e_wifi"))
-		ti->property_set("ro.boot.product.vendor.sku", "loki");
+		set_vendor_sku(ti, "loki");
 	else if (ti->is_model("odin") || ti->is_model("modin") || ti->is_model("fric") || ti->is_model("vali"))
-		ti->property_set("ro.boot.product.vendor.sku", "nx");
+		set_vendor_sku(ti, "nx");
 	else if (ti->is_model("dragon"))
-		ti->property_set("ro.boot.product.vendor.sku", "dragon");
+		set_vendor_sku(ti, "dragon");
         else if (ti->is_model("baracus"))
-                ti->property_set("ro.boot.product.vendor.sku", "baracus");
+                set_vendor_sku(ti, "baracus");
 }
 
 void vendor_set_oem_key1(tegra_init *ti)
