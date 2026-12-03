@@ -13,6 +13,10 @@
 # limitations under the License.
 
 ifeq ($(TARGET_REFERENCE_DEVICE), foster)
+# tegra-x1-lineage: the bootloader blobs are built from NVIDIA's proprietary
+# vendor/nvidia tree; without it there are none, and releasetools checks the
+# bootloader version from board-info.txt instead
+ifneq ($(wildcard vendor/nvidia/foster/rel-30/bootloader/nvblob_v2),)
 FOSTER_BL  := $(BUILD_TOP)/vendor/nvidia/foster/rel-shield-r/bootloader
 JETSON_BL  := $(BUILD_TOP)/vendor/nvidia/foster/r32/bootloader
 
@@ -241,3 +245,4 @@ $(PRODUCT_OUT)/jetson_cv.blob: $(_jetson_cv_blob)
 .PHONY: jetson_cv.blob
 jetson_cv.blob: $(PRODUCT_OUT)/jetson_cv.blob
 endif
+endif # nvblob_v2
