@@ -217,3 +217,20 @@ BOARD_RECOVERY_KERNEL_MODULES_LOAD := \
     hid-nvidia-shield \
     hid-nvidia-shield-oot \
     rm31080a_ts
+
+# Modules that the kernel being built doesn't provide: the Shields' downstream-only
+# drivers are not in the mainline-based kernels. Leave them out of every list instead of
+# stopping the build. With a prebuilt kernel, or a kernel that builds them, nothing changes.
+FOSTER_TEGRA_BUILD     := kernel/platform/kernel-$(TARGET_KERNEL_VERSION)/vendor/nvidia/tegra/BUILD.bazel
+FOSTER_OPTIONAL_MODULES := max77620-restart panel-jdi-58-1440-810 rm31080a_ctrl rm31080a_ts
+ifneq ($(wildcard $(FOSTER_TEGRA_BUILD)),)
+FOSTER_UNBUILT_MODULES := $(foreach m,$(FOSTER_OPTIONAL_MODULES),\
+    $(if $(shell grep -l '/$(m)\.ko"' $(FOSTER_TEGRA_BUILD)),,$(m)))
+ifneq ($(strip $(FOSTER_UNBUILT_MODULES)),)
+BOOT_KERNEL_MODULES                      := $(filter-out $(addsuffix .ko,$(FOSTER_UNBUILT_MODULES)),$(BOOT_KERNEL_MODULES))
+RECOVERY_KERNEL_MODULES                  := $(filter-out $(addsuffix .ko,$(FOSTER_UNBUILT_MODULES)),$(RECOVERY_KERNEL_MODULES))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(filter-out $(FOSTER_UNBUILT_MODULES),$(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_KERNEL_MODULES_LOAD         := $(filter-out $(FOSTER_UNBUILT_MODULES),$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
+BOARD_RECOVERY_KERNEL_MODULES_LOAD       := $(filter-out $(FOSTER_UNBUILT_MODULES),$(BOARD_RECOVERY_KERNEL_MODULES_LOAD))
+endif
+endif
