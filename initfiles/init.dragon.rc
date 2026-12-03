@@ -17,5 +17,10 @@ import /vendor/etc/init/hw/init.t210.rc
 import /vendor/etc/init/hw/init.loki_e_common.rc
 
 on fs
-    mount_all /vendor/etc/fstab.dragon
+    mount_all /vendor/etc/fstab.dragon --early
     swapon_all /vendor/etc/fstab.dragon
+
+# /data is latemount: metadata encryption needs KeyMint, which init.rc starts
+# (class early_hal) at the beginning of late-fs.
+on late-fs
+    mount_all /vendor/etc/fstab.dragon --late
