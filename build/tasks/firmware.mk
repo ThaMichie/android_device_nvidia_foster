@@ -13,6 +13,10 @@
 # limitations under the License.
 
 ifeq ($(TARGET_REFERENCE_DEVICE), foster)
+# The bootloader blobs are built with nvblob_v2 from NVIDIA's proprietary vendor/nvidia tree. A
+# device that does without that tree (TARGET_FOSTER_SKIP_MISSING_NVIDIA_FILES) has none, and
+# releasetools checks the bootloader version from board-info.txt instead
+ifneq ($(TARGET_FOSTER_SKIP_MISSING_NVIDIA_FILES)$(wildcard vendor/nvidia/foster/rel-30/bootloader/nvblob_v2),true)
 FOSTER_BL  := $(BUILD_TOP)/vendor/nvidia/foster/rel-shield-r/bootloader
 JETSON_BL  := $(BUILD_TOP)/vendor/nvidia/foster/r32/bootloader
 
@@ -241,3 +245,4 @@ $(PRODUCT_OUT)/jetson_cv.blob: $(_jetson_cv_blob)
 .PHONY: jetson_cv.blob
 jetson_cv.blob: $(PRODUCT_OUT)/jetson_cv.blob
 endif
+endif # TARGET_FOSTER_SKIP_MISSING_NVIDIA_FILES
