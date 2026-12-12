@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# libcamera camera HAL: the Pixel C's two cameras (tegra-x1-lineage,
+# lineage/device-foster/camera). Installed as /vendor/etc/libcamera/camera_hal.yaml;
+# the HAL refuses internal cameras without this file.
+#
+# Keys are libcamera camera ids: the sensors' device-tree paths under /base.
+# The order sets the Android camera IDs (libcamera 0015): back 0, front 1, on
+# every boot.
+# Facing and rotation also come from the device tree (orientation, rotation =
+# 0 on both sensors), which the HAL prefers when present; these entries say
+# the same.
+
+cameras:
+  # Rear: Sony IMX219, 8 MP, CSI ports A+B (4 lanes), AD5823 lens
+  "/base/host1x@50000000/i2c@546c0000/camera@10":
+    location: back
+    rotation: 0
+    # Highest frame rate the soft ISP sustains for sizes with at least this many
+    # pixels (libcamera 0014). Measured on build 21 (2026-12-05 02:06) with
+    # libcamera's cam: fixed exposure 10 ms, NV12, SoC warm (75-82 C), the front
+    # camera closed; the 10th percentile of the last 150 frames, rounded down:
+    # up to 1600x1200 at least 30 (the HAL's own cap), 1638x1232 and 1920x1080
+    # 22.3, 3276x2464 5.6 (median 11.2). The HAL advertises YUV sizes only where
+    # they reach 30 FPS, so the larger sizes stay for still capture. Measure
+    # again when the ISP path changes (zero-copy, binned modes).
+    frame_rate_limits:
+      - size: [1638, 1232]
+        fps: 22
+      - size: [3276, 2464]
+        fps: 5
+
+  # Front: Sony IMX208, 2 MP, CSI port C (1 lane)
+  "/base/host1x@50000000/i2c@546c0000/camera@37":
+    location: front
+    rotation: 0
