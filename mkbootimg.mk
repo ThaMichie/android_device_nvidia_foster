@@ -62,3 +62,6 @@ ifneq ($(TARGET_TEGRA_UBOOT_CONFIG),)
 $(INSTALLED_BOOTIMAGE_TARGET): $(UBOOT_BIN)
 $(INSTALLED_RECOVERYIMAGE_TARGET): $(UBOOT_BIN)
 endif
+
+# Pixel C (dragon): FIT images for depthcharge
+include device/nvidia/foster/dragon/dragon-bootimage.mk
