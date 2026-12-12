@@ -183,3 +183,6 @@ PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(filter vendor/nvi
 
 # Pixel C (dragon) board firmware, from the user's stock files
 include device/nvidia/foster/dragon/dragon-firmware.mk
+
+# Pixel C (dragon) audio
+include device/nvidia/foster/dragon/dragon-audio.mk
