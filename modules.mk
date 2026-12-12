@@ -217,3 +217,6 @@ BOARD_RECOVERY_KERNEL_MODULES_LOAD := \
     hid-nvidia-shield \
     hid-nvidia-shield-oot \
     rm31080a_ts
+
+# Pixel C (dragon) modules
+include device/nvidia/foster/dragon/dragon-modules.mk
