@@ -195,3 +195,6 @@ include device/nvidia/foster/dragon/dragon-ui.mk
 
 # Pixel C (dragon) device name
 PRODUCT_PACKAGES += DragonSettingsProviderOverlay
+
+# Pixel C (dragon) Vulkan
+include device/nvidia/foster/dragon/dragon-vulkan.mk
