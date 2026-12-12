@@ -186,3 +186,6 @@ include device/nvidia/foster/dragon/dragon-firmware.mk
 
 # Pixel C (dragon) audio
 include device/nvidia/foster/dragon/dragon-audio.mk
+
+# Pixel C (dragon) keyboard
+include device/nvidia/foster/dragon/dragon-keyboard.mk
