@@ -28,7 +28,7 @@ TARGET_COPY_OUT_VENDOR             := vendor
 BOARD_USES_METADATA_PARTITION      := true
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := foster,darcy,jetson,loki,mdarcy,nx
+TARGET_OTA_ASSERT_DEVICE := foster,darcy,jetson,loki,mdarcy,nx,dragon
 
 # Boot image
 BOARD_CUSTOM_BOOTIMG    := true
