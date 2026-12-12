@@ -204,3 +204,6 @@ include device/nvidia/foster/dragon/dragon-init.mk
 
 # Pixel C (dragon) thermal HAL configuration
 include device/nvidia/foster/dragon/dragon-thermal.mk
+
+# Pixel C (dragon) power HAL configuration
+include device/nvidia/foster/dragon/dragon-power.mk
