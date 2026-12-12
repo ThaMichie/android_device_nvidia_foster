@@ -66,7 +66,12 @@ BOARD_KERNEL_CMDLINE          := firmware_class.path=/vendor/firmware cpufreq.de
 include device/nvidia/foster/modules.mk
 
 # Recovery
+ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
+# Pixel C: its own partition names (VNR, MD1) and /data encryption flags
+TARGET_RECOVERY_FSTAB        := device/nvidia/foster/initfiles/fstab.dragon
+else
 TARGET_RECOVERY_FSTAB        := device/nvidia/foster/initfiles/fstab.emmc
+endif
 TARGET_RECOVERY_UPDATER_LIBS := librecoveryupdater_tegra
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 
