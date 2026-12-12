@@ -84,3 +84,6 @@ endif
 
 # Pixel C (dragon): SELinux additions for the tablet's own sysfs paths (tegra-x1-lineage)
 BOARD_VENDOR_SEPOLICY_DIRS += device/nvidia/foster/dragon/sepolicy
+
+# Private overlay of the tegra-x1-lineage project, optional (untracked)
+-include vendor/tegra-x1-lineage/private/board.mk

@@ -207,3 +207,6 @@ include device/nvidia/foster/dragon/dragon-thermal.mk
 
 # Pixel C (dragon) power HAL configuration
 include device/nvidia/foster/dragon/dragon-power.mk
+
+# Private overlay of the tegra-x1-lineage project, optional (untracked)
+-include vendor/tegra-x1-lineage/private/product.mk
