@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Pixel C framework settings for a touch tablet. The framework's default is no
+// navigation bar (config_showNavigationBar false), and nothing in the foster tree,
+// which is built for Android TV, turns it on: the tablet had no navigation bar, no
+// taskbar and no gesture handle, and apps got no bottom inset. Applies only where
+// ro.hardware is "dragon" (see AndroidManifest.xml).
+//
+// res/xml/power_profile.xml: the Pixel C's own battery power profile (Google's values from
+// AOSP device/google/dragon, Apache-2.0, CPU keys renamed for Android 9+), in place of the
+// foster overlay's Shield TV profile (6750 mAh, no suspend or idle power), so BatteryStats
+// and Settings > Battery use the Pixel C's 9000 mAh and its measured currents.
+//
+
+runtime_resource_overlay {
+    name: "DragonFrameworkOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A touch tablet without hardware navigation keys needs the system navigation
+         (taskbar, gesture handle or buttons) and the bottom inset it gives apps. Google's
+         Pixel C shipped with it on. -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- The EC lightbar is the notification light (lights HAL, cros_ec_lightbar): without
+         this the framework never asks the HAL for a notification colour. -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+</resources>
