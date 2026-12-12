@@ -44,3 +44,10 @@ on boot
 # /vendor is required; tests can still select s2idle at run time (echo s2idle > /sys/power/mem_sleep).
 on boot
     write /sys/power/mem_sleep deep
+
+# Bluetooth name (tegra-x1-lineage). foster's bluetooth.prop names every device
+# "SHIELD Android TV"; the Pixel C announces itself as what it is. Not a read-only
+# property, so init can set it before Bluetooth first starts (the stack keeps the name
+# it found then in its own settings).
+on boot
+    setprop bluetooth.device.default_name "Pixel C"
