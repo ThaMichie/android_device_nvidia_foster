@@ -39,6 +39,9 @@ $(INSTALLED_DTBIMAGE_TARGET_mdarcy_recovery): $(INSTALLED_KERNEL_TARGET) | mkdti
 		$(DTB_PATH)/tegra210b01-sif-p3425-0500-a04.dtb      --id=3425 --rev=0xa3  --custom0=0x140 \
 		$(DTB_PATH)/tegra210b01-sif-p3425-0500-a04.dtb      --id=3425 --rev=0xa4  --custom0=0x140
 
+# A device that builds its own boot and recovery images (for example signed ones
+# for its bootloader) sets TARGET_TEGRA_DEVICE_BOOTIMG := true and defines both rules.
+ifneq ($(TARGET_TEGRA_DEVICE_BOOTIMG),true)
 $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_FILES) $(BOOTIMAGE_EXTRA_DEPS) $(INSTALLED_KERNEL_TARGET)
 	$(call pretty,"Target boot image: $@")
 ifneq ($(TARGET_TEGRA_UBOOT_CONFIG),)
@@ -57,6 +60,7 @@ ifneq ($(TARGET_TEGRA_UBOOT_CONFIG),)
 else
 	$(call build-recoveryimage-target, $@, $(recovery_kernel))
 endif
+endif # TARGET_TEGRA_DEVICE_BOOTIMG
 
 ifneq ($(TARGET_TEGRA_UBOOT_CONFIG),)
 $(INSTALLED_BOOTIMAGE_TARGET): $(UBOOT_BIN)
