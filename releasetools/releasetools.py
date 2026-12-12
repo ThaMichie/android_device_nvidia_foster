@@ -74,7 +74,7 @@ def AddDragonBootImage(info):
   getprop("ro.hardware") == "dragon",
   (
     ui_print("Writing the Pixel C boot image");
-    package_extract_file("install/boot-dragon.img", "/dev/block/by-name/LNX");
+    package_extract_file("install/boot-dragon-vboot.img", "/dev/block/by-name/LNX");
   )
 );''')
 
