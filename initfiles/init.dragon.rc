@@ -35,11 +35,12 @@ on late-fs
 on boot
     write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
 
-# Sleep (tegra-x1-lineage). Android sleeps in
-# suspend-to-idle (s2idle, about 140 mA) until deep sleep (SC7, about 17 mA) passes a
-# soak on the shipping kernel. On 2026-12-08 the deep soak on build 22 panicked in round 8
-# (RCU stall: CPU0's timer stopped during deep entry), and the stock build-22
-# kernel froze in its own deep sleep twice with no watchdog reset. Deep-sleep tests
-# select it at run time (echo deep > /sys/power/mem_sleep) on a build with the SC7 firmware.
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Sleep (tegra-x1-lineage). Android sleeps in deep sleep (SC7, about 17 mA; suspend-to-idle
+# is about 140 mA). Deep sleep is selected explicitly here instead of relying on the
+# kernel default. It passed a 1000-entry soak on build 24 with no freeze, and the power key,
+# charger and lid wake the tablet from it on build 25 (2026-12-12). The SC7 firmware on
+# /vendor is required; tests can still select s2idle at run time (echo s2idle > /sys/power/mem_sleep).
 on boot
-    write /sys/power/mem_sleep s2idle
+    write /sys/power/mem_sleep deep
