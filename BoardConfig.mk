@@ -77,6 +77,7 @@ include device/nvidia/t210-common/BoardConfigCommon.mk
 
 # Pixel C (dragon): Vulkan through Mesa NVK, only with DRAGON_VULKAN=nvk
 # (tegra-x1-lineage, dragon/dragon-vulkan.mk)
+DRAGON_VULKAN ?= nvk
 ifeq ($(DRAGON_VULKAN),nvk)
 BOARD_MESA3D_VULKAN_DRIVERS += nouveau
 endif
