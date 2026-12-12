@@ -225,3 +225,6 @@ ifeq ($(TARGET_TEGRA_AUDIO_LOW_LATENCY),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 endif
+
+# Pixel C (dragon) Codec2 codec list additions
+include device/nvidia/foster/dragon/dragon-media.mk
