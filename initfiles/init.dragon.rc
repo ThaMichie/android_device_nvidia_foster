@@ -50,3 +50,8 @@ on boot
 # it found then in its own settings).
 on boot
     setprop bluetooth.device.default_name "Pixel C"
+
+# Thermal HAL (tegra-x1-lineage): the Pixel C's own
+# configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).
+on init
+    setprop vendor.thermal.config thermal-dragon.json
