@@ -174,3 +174,9 @@ ATF_PATH ?= hardware/nvidia/t210/arm-trusted-firmware
 
 PRODUCT_PACKAGES += \
     WifiOverlay
+
+# tegra-x1-lineage: skip vendor/nvidia files that aren't in the tree. Without NVIDIA's
+# proprietary vendor repositories the Shields' Wi-Fi NVRAMs, Bluetooth patches and the
+# Tegra210B01 XUSB firmware are missing and the build stops; none of them is used by
+# the Pixel C. With the repositories present, every file is kept.
+PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(filter vendor/nvidia/%,$(call word-colon,1,$(f))),$(if $(wildcard $(call word-colon,1,$(f))),$(f)),$(f)))
