@@ -81,3 +81,6 @@ DRAGON_VULKAN ?= nvk
 ifeq ($(DRAGON_VULKAN),nvk)
 BOARD_MESA3D_VULKAN_DRIVERS += nouveau
 endif
+
+# Pixel C (dragon): SELinux additions for the tablet's own sysfs paths (tegra-x1-lineage)
+BOARD_VENDOR_SEPOLICY_DIRS += device/nvidia/foster/dragon/sepolicy

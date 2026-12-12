@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# The graphics mapper (minigbm) runs inside every process that maps buffers and reads
+# vendor.minigbm.* (vendor_minigbm_prop, a vendor_public_prop). device/mainline grants
+# it per client (sepolicy/vendor/minigbm: system_server, surfaceflinger, appdomain, ...)
+# but not cameraserver, which maps the camera HAL's buffers when a stream is configured
+# (denied on build 20: cameraserver -> vendor_minigbm_prop file read).
+get_prop(cameraserver, vendor_minigbm_prop)
+
+# The same mapper's gbm_mesa backend loads Mesa into cameraserver, which then asks for its
+# options under vendor.mesa.* (vendor_mesa_prop, a vendor_public_prop; device/mainline
+# grants it to mediaswcodec and through gpu_access()) and, Nouveau with no VRAM on the
+# Tegra X1, sizes GPU memory from /proc/meminfo (a camera run on build 22,
+# 2026-12-09: cameraserver -> vendor_mesa_prop read/open/getattr/map and
+# proc_meminfo read, comm C3Dev-0-ReqQueu)
+get_prop(cameraserver, vendor_mesa_prop)
+allow cameraserver proc_meminfo:file r_file_perms;

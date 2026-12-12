@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor properties
+# Metadata FMQ sizes of LineageOS's AIDL camera provider (CameraDeviceSession.cpp reads
+# ro.vendor.camera.{req,res}.fmq.size first; set, they keep it off the platform names
+# ro.camera.*), read by the provider (hal_camera_default)
+vendor_internal_prop(vendor_camera_fmq_prop)

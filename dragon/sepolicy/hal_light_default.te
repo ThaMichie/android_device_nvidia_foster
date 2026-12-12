@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# NVIDIA's lights HAL (android.hardware.light-service-nvidia, device/nvidia) declares one
+# BACKLIGHT light and opens every /sys/class/backlight node for writing when it starts
+# (open is already allowed through mainline common's read access; the write is not).
+# On the Pixel C the composer owns the lp8557 backlight (drm_hwcomposer's
+# SysfsBacklightController, HWC3 DisplayCapability::BRIGHTNESS), so the lights HAL keeps
+# no write access; the denial is expected and silenced (build 22: hal_light_default ->
+# vendor_sysfs_backlight write, name=brightness).
+dontaudit hal_light_default vendor_sysfs_backlight:file write;
+# The EC's lightbar: notification and attention colours (led_rgb, sequence,
+# userspace_control; ownership set in init.dragon.common.rc)
+allow hal_light_default sysfs_lightbar:dir r_dir_perms;
+allow hal_light_default sysfs_lightbar:file rw_file_perms;
