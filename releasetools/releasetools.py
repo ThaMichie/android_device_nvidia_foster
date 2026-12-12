@@ -60,6 +60,24 @@ def FullOTA_Assertions(info):
 def IncrementalOTA_Assertions(info):
   FullOTA_Assertions(info)
 
+def FullOTA_InstallEnd(info):
+  AddDragonBootImage(info)
+
+def IncrementalOTA_InstallEnd(info):
+  AddDragonBootImage(info)
+
+def AddDragonBootImage(info):
+  """ The Pixel C's bootloader (depthcharge) needs a FIT kernel with the device
+      tree: write install/boot-dragon.img over boot.img. In recovery, LNX points
+      at the Pixel C's KERN-A (init.recovery.dragon.rc). """
+  info.script.AppendExtra('''ifelse(
+  getprop("ro.hardware") == "dragon",
+  (
+    ui_print("Writing the Pixel C boot image");
+    package_extract_file("install/boot-dragon.img", "/dev/block/by-name/LNX");
+  )
+);''')
+
 def CopyBlobs(input_zip, output_zip):
   for info in input_zip.infolist():
     f = info.filename
