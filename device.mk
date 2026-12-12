@@ -180,3 +180,6 @@ PRODUCT_PACKAGES += \
 # Tegra210B01 XUSB firmware are missing and the build stops; none of them is used by
 # the Pixel C. With the repositories present, every file is kept.
 PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(filter vendor/nvidia/%,$(call word-colon,1,$(f))),$(if $(wildcard $(call word-colon,1,$(f))),$(f)),$(f)))
+
+# Pixel C (dragon) board firmware, from the user's stock files
+include device/nvidia/foster/dragon/dragon-firmware.mk
