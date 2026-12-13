@@ -21,11 +21,27 @@ REL30_BCM_PATH := vendor/nvidia/foster/rel-30/bcm
 EXTERNAL_BCM_PATH := vendor/nvidia/common/external/bcm
 
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/bcm/bcm4354.mk
-include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/bcm/bcm4356.mk
+# linux-firmware's Cypress BCM4354 firmware and CLM blob (from bcm4354.mk above), the
+# firmware for other boards (Shield and Jetson Wi-Fi calibration, the BCM4356 PCIe set)
+# and for USB network and Bluetooth dongles. Default true: every product keeps them; a
+# board that carries only its own firmware sets them to false.
+TARGET_FOSTER_FIRMWARE_CYPRESS_4354 ?= true
+TARGET_FOSTER_FIRMWARE_OTHER_BOARDS ?= true
+TARGET_FOSTER_FIRMWARE_USB_DONGLES ?= true
+
+ifneq ($(TARGET_FOSTER_FIRMWARE_CYPRESS_4354),true)
+PRODUCT_PACKAGES := $(filter-out linux_firmware_cypress-bcm4354,$(PRODUCT_PACKAGES))
+endif
+
+ifeq ($(TARGET_FOSTER_FIRMWARE_USB_DONGLES),true)
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8152.mk
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8168.mk
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8821cu.mk
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8822ce.mk
+endif
+
+ifeq ($(TARGET_FOSTER_FIRMWARE_OTHER_BOARDS),true)
+include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/bcm/bcm4356.mk
 
 # Device specific bcm firmware
 PRODUCT_COPY_FILES += \
@@ -41,3 +57,4 @@ PRODUCT_COPY_FILES += \
 # Upstream nvram's
 PRODUCT_PACKAGES += \
     linux_firmware_brcm-bcm4354-nvidia_nvram
+endif
