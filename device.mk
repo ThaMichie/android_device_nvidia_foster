@@ -113,9 +113,12 @@ PRODUCT_COPY_FILES += \
     device/nvidia/tegra-common/audio/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml
 endif
 
-# Fingerprint
+# Fingerprint (Shield TV products; a device that builds its own sets this to false)
+TARGET_FOSTER_SHIELD_FINGERPRINT ?= true
+ifeq ($(TARGET_FOSTER_SHIELD_FINGERPRINT),true)
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=NVIDIA/foster_e/foster:11/RQ1A.210105.003/13961456_3871.0251:user/release-keys
+endif
 
 # Keylayouts
 PRODUCT_PACKAGES += \
