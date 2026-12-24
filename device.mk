@@ -128,8 +128,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     lkm_loader
 PRODUCT_COPY_FILES += \
-    device/nvidia/tegra-common/initfiles/init.lkm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.lkm.rc \
+    device/nvidia/tegra-common/initfiles/init.lkm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.lkm.rc
+
+# GKI modules from /system/lib/modules (a device that has them on /vendor sets this to false)
+TARGET_FOSTER_LKM_FROM_SYSTEM ?= true
+ifeq ($(TARGET_FOSTER_LKM_FROM_SYSTEM),true)
+PRODUCT_COPY_FILES += \
     device/nvidia/foster/initfiles/lkm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lkm.rc
+endif
 
 # NVIDIA specific permissions
 ifeq ($(TARGET_TEGRA_NVIDIA_FEATURES),true)
