@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<resources>
+    <!-- The Bluetooth keyboard that comes with the device: SystemUI's KeyboardUI pairs
+         it when the keyboard is attached (tablet mode off). Value from Google's
+         device/google/dragon overlay. -->
+    <string name="config_packagedKeyboardName" translatable="false">Pixel C Keyboard</string>
+
+    <!-- Closing the keyboard over the screen puts the tablet to sleep, as on Google's
+         Pixel C (device/google/dragon oreo-m2-release overlay sets this to true; the
+         AOSP default is false). The hall switch reaches Android as SW_LID through the
+         mainline gpio-keys node of tegra210-smaug.dts. -->
+    <bool name="config_lidControlsSleep">true</bool>
+</resources>
