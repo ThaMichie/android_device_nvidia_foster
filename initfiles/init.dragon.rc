@@ -57,3 +57,10 @@ on boot && property:persist.vendor.dragon.mem_sleep=s2idle
 
 on property:persist.vendor.dragon.mem_sleep=*
     write /sys/power/mem_sleep ${persist.vendor.dragon.mem_sleep}
+
+# Bluetooth name (tegra-x1-lineage). foster's bluetooth.prop names every device
+# "SHIELD Android TV"; the Pixel C announces itself as what it is. Not a read-only
+# property, so init can set it before Bluetooth first starts (the stack keeps the name
+# it found then in its own settings).
+on boot
+    setprop bluetooth.device.default_name "Pixel C"
