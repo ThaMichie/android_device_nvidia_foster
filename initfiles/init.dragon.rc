@@ -44,3 +44,16 @@ on boot
 # /vendor is required; tests can still select s2idle at run time (echo s2idle > /sys/power/mem_sleep).
 on boot
     write /sys/power/mem_sleep deep
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Sleep undo knob (tegra-x1-lineage). Deep sleep (SC7, above) is the default. One persistent
+# setting brings suspend-to-idle back, across reboots and without a new build:
+#   adb root && adb shell setprop persist.vendor.dragon.mem_sleep s2idle
+# and the value deep goes back to the default. property_contexts accepts only these two
+# values. The boot action follows the 'on boot' deep write above (same trigger, later in
+# this file, so init runs it after that write); the property action applies a change at once.
+on boot && property:persist.vendor.dragon.mem_sleep=s2idle
+    write /sys/power/mem_sleep s2idle
+
+on property:persist.vendor.dragon.mem_sleep=*
+    write /sys/power/mem_sleep ${persist.vendor.dragon.mem_sleep}
