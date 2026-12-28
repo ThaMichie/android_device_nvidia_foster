@@ -1,0 +1,118 @@
+{
+    "Sensors":[
+        {
+            "Name":"cpu-thermal",
+            "Type":"CPU",
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Moderate": 85,
+                    "Severe": 90,
+                    "Critical": 95,
+                    "Shutdown": 101
+                }
+            ]
+        },
+        {
+            "Name":"gpu-thermal",
+            "Type":"GPU",
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Moderate": 85,
+                    "Severe": 90,
+                    "Critical": 95,
+                    "Shutdown": 101
+                }
+            ]
+        },
+        {
+            "Name":"board-thermal",
+            "Type":"UNKNOWN",
+            "Optional":true
+        },
+        {
+            "Name":"bq27742-0",
+            "Type":"BATTERY",
+            "Optional":true,
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Severe": 50,
+                    "Critical": 55,
+                    "Shutdown": 60
+                }
+            ]
+        },
+        {
+            "Name":"diode-thermal",
+            "Type":"SOC",
+            "Optional":true
+        },
+        {
+            "Name":"mem-thermal",
+            "Type":"UNKNOWN",
+            "Optional":true
+        },
+        {
+            "Name":"pllx-thermal",
+            "Type":"UNKNOWN",
+            "Optional":true
+        }
+    ],
+    "VirtualSensors":[
+        {
+            "Name":"VIRTUAL-SKIN",
+            "Type":"SKIN",
+            "Optional":true,
+            "Combination":["board-thermal"],
+            "Coefficient":[1.0],
+            "Offset":0.0,
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Light": 40,
+                    "Moderate": 43,
+                    "Severe": 46,
+                    "Critical": 49,
+                    "Emergency": 52,
+                    "Hysteresis": 1.0
+                }
+            ],
+            "PollingDelay":30000,
+            "PassiveDelay":7000
+        }
+    ],
+    "CoolingDevices":[
+        {
+            "Name":"cpufreq-cpu0",
+            "Type":"CPU",
+            "Optional":true
+        },
+        {
+            "Name":"tegra-dfll-cap",
+            "Type":"CPU",
+            "Optional":true
+        },
+        {
+            "Name":"devfreq-57000000.gpu",
+            "Type":"GPU",
+            "Optional":true
+        },
+        {
+            "Name":"heavy",
+            "Type":"COMPONENT",
+            "Optional":true
+        },
+        {
+            "Name":"emc",
+            "Type":"COMPONENT",
+            "Optional":true
+        },
+        {
+            "Name":"devfreq-6000c800.actmon",
+            "Type":"COMPONENT",
+            "Optional":true
+        }
+    ]
+}
