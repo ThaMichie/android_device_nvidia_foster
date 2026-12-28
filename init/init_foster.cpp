@@ -239,16 +239,13 @@ void vendor_load_properties()
 		tav = { "11", "RQ1A.210105.003", "13961458_4387.0822" };
 	} else if (ti.is_model("sif")) {
 		tav = { "11", "RQ1A.210105.003", "7825199_4387.0822" };
-	} else if (ti.is_model("dragon")) {
-		tav = { "8.1.0", "OPM8.190605.005", "5749003" };
-
-		if (ti.vendor_context()) {
-			ti.property_set("ro.vendor.lineage.tegra.name", "ryu");
-		}
 	}
 
 	ti.set_properties();
-	ti.set_fingerprints(tav);
+	// The Pixel C runs its own build, not Google's last image for it: keep
+	// the fingerprints and description the build wrote.
+	if (!ti.is_model("dragon"))
+		ti.set_fingerprints(tav);
 
 	if (ti.recovery_context()) {
 		recovery_set_usb_product_ids(&ti);
@@ -279,13 +276,7 @@ void vendor_load_properties()
 	}
 
 	// For system and recovery context
-	if (ti.is_model("dragon") && !ti.vendor_context()) {
-		ti.property_set("ro.product.name", "ryu");
-		ti.property_set("ro.product.system.name", "ryu");
-		ti.property_set("ro.product.system_ext.name", "ryu");
-		ti.property_set("ro.product.odm.name", "ryu");
-		ti.property_set("ro.product.product.name", "ryu");
-	} else if (ti.is_model("baracus") && !ti.vendor_context()) {
+	if (ti.is_model("baracus") && !ti.vendor_context()) {
 		ti.property_set("ro.boot.secureos", "none");
 	}
 
