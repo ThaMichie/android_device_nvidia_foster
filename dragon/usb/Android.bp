@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// AIDL USB HAL for the Pixel C on the Type-C class. Replaces android.hardware.usb-service.basic
+// (hardware/lineage/interfaces/usb/aidl-basic): only one IUsb/default may be declared.
+cc_binary {
+    // Installed instead of LineageOS's basic USB HAL, which foster's product packages add.
+    overrides: ["android.hardware.usb-service.basic"],
+    name: "android.hardware.usb-service.dragon",
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["android.hardware.usb-service.dragon.rc"],
+    vintf_fragments: ["android.hardware.usb-service.dragon.xml"],
+    srcs: [
+        "service.cpp",
+        "TypecPort.cpp",
+        "Usb.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.usb-V4-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "liblog",
+    ],
+    cflags: ["-Wall", "-Werror"],
+}
