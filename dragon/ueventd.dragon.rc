@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Pixel C (dragon) ueventd rules (tegra-x1-lineage), installed as /odm/etc/ueventd.rc.
+# ueventd reads /odm/etc/ueventd.rc after /vendor/etc/ueventd.rc and the last matching
+# rule wins, so these lines override t210-common's ueventd.t210ref.rc on the tablet only;
+# the Shields keep theirs.
+#
+# t210-common makes every hidraw node 0666. On the Pixel C, hidraw0 is the touch
+# controller (Synaptics 06CB:3370), so any process could send it raw HID reports,
+# including RMI mode-switch and register writes. SELinux already keeps apps out
+# (hidraw_device, AOSP's app neverallow); this closes the file mode too. Owner root,
+# group system: system_server (the only platform user) opens the nodes through the
+# system group and cannot change their mode. Touch input uses the evdev node.
+/dev/hidraw*    0660    root    system
