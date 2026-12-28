@@ -68,3 +68,14 @@ on boot
 # configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).
 on init
     setprop vendor.thermal.config thermal-dragon.json
+
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Power HAL (tegra-x1-lineage): the Pixel C's own
+# powerhint (dragon-power.mk). Set before the HAL starts (class hal, late-init).
+# Touch boost length: without a display idle node the HAL holds INTERACTION for
+# max(min, hint + offset) = 1400 ms by default; the scroll animation needs ~450 ms.
+on init
+    setprop vendor.powerhal.config powerhint.dragon.json
+    setprop vendor.powerhal.interaction.min 600
+    setprop vendor.powerhal.interaction.offset 0
