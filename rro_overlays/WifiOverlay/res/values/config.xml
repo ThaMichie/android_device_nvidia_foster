@@ -21,4 +21,7 @@
 
     <!-- Indicate the device support request channel on Wi-Fi Aware data-path. -->
     <bool translatable="false" name="config_wifiSupportChannelOnDataPath">true</bool>
+
+    <!-- Keep Wi-Fi on the vendor supplicant only; do not start the Wi-Fi module's own supplicant. -->
+    <bool translatable="false" name="config_wifiMainlineSupplicantEnabled">false</bool>
 </resources>
