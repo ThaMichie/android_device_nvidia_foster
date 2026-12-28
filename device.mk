@@ -99,8 +99,6 @@ PRODUCT_COPY_FILES += \
     device/nvidia/foster/initfiles/init.recovery.foster_common.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.foster_common.rc
 
 # Permissions
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 
 # Audio
 ifeq ($(TARGET_AUDIO_HAL),baylibre)
@@ -200,4 +198,12 @@ ifeq ($(filter %_tab,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml \
     device/nvidia/foster/permissions/com.nvidia.feature.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nvidia.feature.xml
+endif
+
+# android.hardware.audio.low_latency only where the audio path meets CDD 5.6
+# (tegra-x1-lineage, compliance gap 30); a device sets this to false
+TARGET_TEGRA_AUDIO_LOW_LATENCY ?= true
+ifeq ($(TARGET_TEGRA_AUDIO_LOW_LATENCY),true)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 endif
