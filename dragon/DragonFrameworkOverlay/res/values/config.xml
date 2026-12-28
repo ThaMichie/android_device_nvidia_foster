@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A touch tablet without hardware navigation keys needs the system navigation
+         (taskbar, gesture handle or buttons) and the bottom inset it gives apps. Google's
+         Pixel C shipped with it on. -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- The EC lightbar is the notification light (lights HAL, cros_ec_lightbar): without
+         this the framework never asks the HAL for a notification colour. -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+
+    <!-- Fullscreen task snapshots (Overview, snapshot starting windows) at 0.8 scale, as
+         the Pixel Tablet (gs201 PixelConfigOverlayCommon). At the AOSP default 1.0 every
+         snapshot is a full 2560x1800 RGBA buffer (19.2 MB); Launcher3 drops them only on
+         its next GC, so a few minutes of UI use held 28 of them (measured 12-09). -->
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.8</item>
+
+    <!-- Screen off: fade to black with a plain colour layer. At the default (false) the
+         system server draws the older effect itself, in an OpenGL ES context of its own, so
+         a fault in the graphics driver at that moment takes the whole framework down. -->
+    <bool name="config_animateScreenLights">true</bool>
+</resources>

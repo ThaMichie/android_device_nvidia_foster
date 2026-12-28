@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Status bar height as on the Pixel Tablet (36dp). The LineageOS default is 28dp, which
+         is lower than the lockscreen's 30dp user avatar, so the avatar touches the top edge
+         of the screen. SystemBarUtils reads status_bar_height_default; landscape follows
+         status_bar_height_portrait. -->
+    <dimen name="status_bar_height_default">36dp</dimen>
+    <dimen name="status_bar_height_portrait">36dp</dimen>
+</resources>
