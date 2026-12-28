@@ -1,0 +1,58 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+// Pixel C (dragon) sensors HAL: native AIDL ISensors over the Chrome EC sensor hub's IIO
+// devices (see README.md). Replaces the
+// libhardware sensors-iio sub-HAL under the multihal once VTS and CTS sensors pass with it;
+// dragon-sensors.mk selects it with DRAGON_SENSORS_AIDL := true.
+
+cc_binary {
+    name: "android.hardware.sensors-service.dragon",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.sensors-service.dragon.rc"],
+    vintf_fragments: ["android.hardware.sensors-service.dragon.xml"],
+    srcs: [
+        "IioDevice.cpp",
+        "Sensors.cpp",
+        "service.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: [
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "android.hardware.sensors-V3-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "liblog",
+        "libpower",
+        "libutils",
+    ],
+}
+
+// Record layout and flush-marker decoding against a fake sysfs tree.
+cc_test {
+    name: "sensors-dragon-iio-test",
+    host_supported: true,
+    vendor_available: true,
+    srcs: [
+        "IioDevice.cpp",
+        "tests/FlushQueueTest.cpp",
+        "tests/IioDeviceTest.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    test_suites: ["general-tests"],
+}

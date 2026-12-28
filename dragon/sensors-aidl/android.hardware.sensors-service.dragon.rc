@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon) sensors HAL (AIDL)
+service vendor.sensors-dragon /vendor/bin/hw/android.hardware.sensors-service.dragon
+    class hal
+    user system
+    group system input wakelock
+    rlimit rtprio 10 10
