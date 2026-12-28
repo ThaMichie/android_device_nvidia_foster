@@ -83,6 +83,7 @@ endif
 
 # Pixel C (dragon): Vulkan through Mesa NVK, only with DRAGON_VULKAN=nvk
 # (tegra-x1-lineage, tegra-x1-vulkan/tegra-x1-vulkan.mk)
+DRAGON_VULKAN ?= nvk
 ifeq ($(DRAGON_VULKAN),nvk)
 BOARD_MESA3D_VULKAN_DRIVERS += nouveau
 endif
