@@ -186,3 +186,6 @@ PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(filter vendor/nvi
 
 # Tegra X1 Vulkan (tegra-x1-lineage)
 include device/nvidia/foster/tegra-x1-vulkan/tegra-x1-vulkan.mk
+
+# Pixel C (dragon) common init
+include device/nvidia/foster/dragon/dragon-init.mk
