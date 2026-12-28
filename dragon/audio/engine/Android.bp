@@ -1,0 +1,36 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+// Pixel C (dragon) audio policy engine configuration for LineageOS's mainline audio HAL,
+// installed to /vendor/etc, where the HAL looks before its own generic copy. The speaker
+// volume curves are the Pixel C's; the other three files are the HAL's generic ones.
+// Installed from full_foster_tab.mk only (product-scoped): Shield TV builds keep the
+// generic curves.
+// From the tegra-x1-lineage project (lineage/device-foster).
+
+prebuilt_etc {
+    name: "dragon_audio_policy_engine_configuration.xml",
+    filename: "audio_policy_engine_configuration.xml",
+    src: "audio_policy_engine_configuration.xml",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "dragon_audio_policy_engine_product_strategies.xml",
+    filename: "audio_policy_engine_product_strategies.xml",
+    src: "audio_policy_engine_product_strategies.xml",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "dragon_audio_policy_engine_stream_volumes.xml",
+    filename: "audio_policy_engine_stream_volumes.xml",
+    src: "audio_policy_engine_stream_volumes.xml",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "dragon_audio_policy_engine_default_stream_volumes.xml",
+    filename: "audio_policy_engine_default_stream_volumes.xml",
+    src: "audio_policy_engine_default_stream_volumes.xml",
+    vendor: true,
+}
