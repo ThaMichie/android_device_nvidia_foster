@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: MIT
+# Pixel C (dragon): the battery gauge (bq27742) sits behind the EC's I2C tunnel, a
+# path no generic rule labels. Unlabelled (sysfs), Android's health service may not
+# read it and reports 0 % and no battery. The tunnel's bus takes the next free I2C number
+# (the DT has no I2C aliases), so the prefix stops before the number. The gauge is the only
+# device on that bus.
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:i2c-tunnel/i2c- u:object_r:sysfs_batteryinfo:s0
+# cros-ec-dev.N.auto: the EC driver registers its device with PLATFORM_DEVID_AUTO, which
+# takes the next number of one system-wide counter. N is 1 on every boot seen so far
+# (alarmtimer, built in, takes 0; the EC modules load next), but a module that registers
+# an auto device before cros_ec_i2c would move it, so the EC entries below cover 0-3.
+# A line for a number the EC did not get matches nothing (the lightbar group only exists
+# on the instance named cros_ec, not on a PD instance).
+# The EC's USB-PD charger (cros-usbpd-charger, a cell of cros-ec-dev; the cell numbers
+# follow the EC driver's fixed cell order, the prefix covers any number)
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.0.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.2.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.3.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+# The EC's sensors (cros-ec-sensorhub and its IIO devices: accelerometer, gyroscope,
+# magnetometer, light, proximity), for the IIO sensors HAL
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.0.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.2.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.3.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
+# USB device controller (xudc): hal_usb_gadget_default reads current_speed, system_server
+# resolves /sys/class/udc through it; both have read access to sysfs_udc (AOSP and
+# LineageOS mainline common). Path read on the tablet (2026-12-02).
+genfscon sysfs /devices/platform/700d0000.usb/udc/700d0000.usb u:object_r:sysfs_udc:s0
+# Wakeup sources: system_suspend reads each source's statistics under the device's own
+# wakeup/ directory. AOSP labels only /class/wakeup and /devices/virtual/wakeup, and genfs
+# labels follow the real path, so each wakeup-capable device needs its line (the prefix
+# also covers wakeupN). The EC (wakeup-source in the DT, path as for the battery above)
+# and the power, volume and lid keys (gpio-keys).
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup u:object_r:sysfs_wakeup:s0
+# The other wakeup-capable devices, paths from /sys/class/wakeup on build 17 (B8a,
+# 2026-12-03): the max77620 PMIC RTC and its alarmtimer, the SoC RTC, the XHCI
+# controller and its two root hubs, and the Bluetooth UART's serdev.
+# The I2C bus numbers are not fixed either, and these buses carry other devices: list them.
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-2/2-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-2/2-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-3/3-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-3/3-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-4/4-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-4/4-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-5/5-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-5/5-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-6/6-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-6/6-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000e000.rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/usb1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/usb2/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70006300.serial/70006300.serial:0/70006300.serial:0.0/serial0/serial0-0/wakeup u:object_r:sysfs_wakeup:s0
+# Backlight (lp8557, first seen on I2C bus 5; the number is not fixed, see above, so list
+# a few): the composer reads and writes bl_power; mainline common
+# labels only /class/backlight vendor_sysfs_backlight and gives the composer rw on it,
+# and genfs labels follow the real path (B8a, 2026-12-03).
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-4/4-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-5/5-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-6/6-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-7/7-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-8/8-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+# The eMMC's request queue (boot disk on the SDMMC4 controller, 700b0600): init.rc writes
+# discard_max_bytes through /dev/sys/block/by-name/rootdisk (gap 42, 2026-12-03).
+# Neither the host nor the block index is fixed: the host is mmc0 or mmc1 depending on
+# which controller probes first (the SDIO Wi-Fi on 700b0000 takes the other), and the
+# disk was mmcblk1 up to build 21 and on build 23, mmcblk0 on build 22. genfs labels
+# match the literal path, so list every host/index pair; queue only.
+genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk0/queue u:object_r:vendor_sysfs_emmc_queue:s0
+genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk1/queue u:object_r:vendor_sysfs_emmc_queue:s0
+genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc1/mmc1:0001/block/mmcblk0/queue u:object_r:vendor_sysfs_emmc_queue:s0
+genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc1/mmc1:0001/block/mmcblk1/queue u:object_r:vendor_sysfs_emmc_queue:s0
+# The HID-over-I2C touchscreen: system_server (inputflinger's EventHub) reads its HID name
+# and country (gap 42, 2026-12-03).
+genfscon sysfs /devices/platform/7000c000.i2c/i2c-0/0-0020/0018:06CB:3370 u:object_r:vendor_sysfs_input_dev:s0
+# The SoC description (soc_id = chip ID 0x21): envideo reads it to tell the Tegra
+# generation before it opens NVDEC through TegraDRM. Generic sysfs is closed to the
+# Codec2 service (mediacodec), and without the chip ID hardware decoding falls back
+# to software.
+genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
+# Memory clock devfreq (ACTMON): written by the power HAL (hal_power_default.te). The GPU's
+# devfreq is sysfs_gpu already (mainline common), with the power HAL's access there.
+genfscon sysfs /devices/platform/6000c800.actmon/devfreq u:object_r:vendor_sysfs_tegra_emc_devfreq:s0
+# The EC's USB-C extcon (extcon_usbc_cros_ec): system_server's extcon observer reads the
+# cable names (USB, USB-HOST, DP; denied on build 21 as plain sysfs). AOSP's own type,
+# which system_server may already read; AOSP's /class/extcon entry does not cover the
+# real /devices path.
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:extcon0/extcon u:object_r:sysfs_extcon:s0
+# The EC's lightbar: cros_ec_lightbar's group on the EC's chromeos class device (cell
+# number as for the charger above). The lights HAL writes it (hal_light_default.te).
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.0.auto/chromeos/cros_ec/lightbar u:object_r:sysfs_lightbar:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/chromeos/cros_ec/lightbar u:object_r:sysfs_lightbar:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.2.auto/chromeos/cros_ec/lightbar u:object_r:sysfs_lightbar:s0
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.3.auto/chromeos/cros_ec/lightbar u:object_r:sysfs_lightbar:s0
+
+# USB HAL (dragon-usb)
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:typec/typec u:object_r:sysfs_typec_dragon:s0
+
+# Cooling devices only (prefix match), not the thermal zones beside them (file.te)
+genfscon sysfs /devices/virtual/thermal/cooling_device u:object_r:vendor_sysfs_thermal_cdev:s0

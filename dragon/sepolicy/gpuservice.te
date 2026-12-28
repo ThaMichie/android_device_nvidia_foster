@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# gpuservice loads the Vulkan driver itself (vkjson for GpuStats and `cmd gpu vkjson`).
+# NVK maps buffers through the same-process gralloc mapper (minigbm), whose drv_create
+# reads vendor.minigbm.debug (vendor_minigbm_prop, a vendor_public_prop). device/mainline
+# grants this read per client (system_server, surfaceflinger, bootanim, appdomain, ...)
+# but not to gpuservice. Seen with NVK active on build 22, 2026-12-10:
+# gpuservice -> vendor_minigbm_prop file read, from a binder thread.
+# From the tegra-x1-lineage project (lineage/device-foster/dragon-sepolicy).
+get_prop(gpuservice, vendor_minigbm_prop)

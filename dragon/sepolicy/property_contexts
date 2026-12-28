@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor property labels
+ro.vendor.camera.req.fmq.size    u:object_r:vendor_camera_fmq_prop:s0 exact int
+ro.vendor.camera.res.fmq.size    u:object_r:vendor_camera_fmq_prop:s0 exact int
+vendor.dragon.uclamp.ta    u:object_r:vendor_dragon_uclamp_prop:s0 exact enum 0.00 47.00 55.00 73.00
+vendor.dragon.uclamp.fg    u:object_r:vendor_dragon_uclamp_prop:s0 exact enum 0.00 47.00 55.00 73.00
+persist.vendor.dragon.mem_sleep    u:object_r:vendor_dragon_sleep_prop:s0 exact enum deep s2idle

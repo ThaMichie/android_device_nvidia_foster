@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon) thermal HAL (libpm, android.hardware.thermal-service.linaro-generic)
+# Read the cooling devices' current state (libpm 0008); read-only, no write to any
+# cooling device or trip.
+allow hal_thermal_linaro vendor_sysfs_thermal_cdev:dir r_dir_perms;
+allow hal_thermal_linaro vendor_sysfs_thermal_cdev:file r_file_perms;

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): the IIO sensors sub-HAL (hardware/intel/sensors-iio) keeps the
+# accelerometer, compass and gyroscope calibration in /data/vendor/sensors, which
+# init.dragon.common.rc creates. It creates, rewrites and reads only its own files there.
+allow hal_sensors_default vendor_sensors_data_file:dir rw_dir_perms;
+allow hal_sensors_default vendor_sensors_data_file:file create_file_perms;

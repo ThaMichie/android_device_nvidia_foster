@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# The panel backlight (lp8557) belongs to the composer (drm_hwcomposer's
+# SysfsBacklightController, HWC3 DisplayCapability::BRIGHTNESS); the lights HAL has
+# no write access and skips it (hardware-nvidia-light 0002 asks access(W_OK) first).
+# That access(W_OK) probe still checks write permission against the policy, so each HAL start
+# logs one write denial on the backlight node; the HAL never writes it (the composer is the only
+# writer). Silence that probe only; no access is granted.
+dontaudit hal_light_default vendor_sysfs_backlight:file write;
+# The EC's lightbar: notification and attention colours (led_rgb, sequence,
+# userspace_control; ownership set in init.dragon.common.rc)
+allow hal_light_default sysfs_lightbar:dir r_dir_perms;
+allow hal_light_default sysfs_lightbar:file rw_file_perms;

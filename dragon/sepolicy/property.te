@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor properties
+# Metadata FMQ sizes of LineageOS's AIDL camera provider (CameraDeviceSession.cpp reads
+# ro.vendor.camera.{req,res}.fmq.size first; set, they keep it off the platform names
+# ro.camera.*), read by the provider (hal_camera_default)
+vendor_internal_prop(vendor_camera_fmq_prop)
+# CPU uclamp floor of the top-app and foreground groups for power hints: the power HAL
+# (libperfmgr property nodes) sets the value, init (init.dragon.common.rc) writes it
+# to /dev/cpuctl/{top-app,foreground}/cpu.uclamp.min. The HAL itself gets no cgroup write.
+vendor_internal_prop(vendor_dragon_uclamp_prop)
+# Sleep undo knob: persist.vendor.dragon.mem_sleep (deep|s2idle), read by init
+# (init.dragon.rc writes /sys/power/mem_sleep). Set from a root shell only (userdebug: su is permissive).
+vendor_internal_prop(vendor_dragon_sleep_prop)
+# The knob's property trigger expands ${persist.vendor.dragon.mem_sleep} in vendor_init, which
+# must read the property for that (same gap as the uclamp floor, 58fcd277). Kept here, beside
+# the property, so it does not touch vendor_init.te.
+get_prop(vendor_init, vendor_dragon_sleep_prop)

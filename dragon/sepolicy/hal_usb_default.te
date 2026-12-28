@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# android.hardware.usb-service.dragon: the Type-C class (read), typec uevents, the USB data switch. Nothing else.
+allow hal_usb_default sysfs_typec_dragon:dir r_dir_perms;
+allow hal_usb_default sysfs_typec_dragon:{ file lnk_file } r_file_perms;
+allow hal_usb_default self:netlink_kobject_uevent_socket { create bind read setopt };
+allow hal_usb_default proc_deny_new_usb:file rw_file_perms;

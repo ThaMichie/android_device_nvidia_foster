@@ -91,3 +91,9 @@ endif
 else
 BOARD_MESA3D_VULKAN_DRIVERS := $(filter-out nouveau,$(BOARD_MESA3D_VULKAN_DRIVERS))
 endif
+
+# Pixel C (dragon): SELinux additions for the tablet's own sysfs paths (tegra-x1-lineage);
+# tablet product only, so a Shield TV build keeps its own policy
+ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
+BOARD_VENDOR_SEPOLICY_DIRS += device/nvidia/foster/dragon/sepolicy
+endif
