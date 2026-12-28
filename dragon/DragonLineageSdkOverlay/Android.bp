@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Pixel C notification light capabilities for lineage-sdk. The lightbar is an RGB light
+// (cros_ec_lightbar led_rgb, driven by the lights HAL), and the HAL flashes it for timed
+// notifications. lineage-sdk's default (8, pulsating only) makes LineageOS treat it as a
+// one-colour light: notification colours are dropped to white and Settings offers no
+// colour or brightness choice. Applies only where ro.hardware is "dragon" (see
+// AndroidManifest.xml).
+//
+
+runtime_resource_overlay {
+    name: "DragonLineageSdkOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}

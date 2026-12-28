@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The lightbar: RGB notification light (1) that the lights HAL flashes for timed
+         notifications (8). No battery light: the HAL does not offer one. Brightness is
+         scaled into the RGB values by lineage-sdk. -->
+    <integer name="config_deviceLightCapabilities">9</integer>
+</resources>
