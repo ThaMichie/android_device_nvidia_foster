@@ -100,8 +100,7 @@ PRODUCT_COPY_FILES += \
 
 # Permissions
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
-    frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml
+    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 
 # Audio
 ifeq ($(TARGET_AUDIO_HAL),baylibre)
@@ -128,8 +127,6 @@ PRODUCT_COPY_FILES += \
     device/nvidia/foster/initfiles/lkm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lkm.rc
 
 # NVIDIA specific permissions
-PRODUCT_COPY_FILES += \
-    device/nvidia/foster/permissions/com.nvidia.feature.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nvidia.feature.xml
 
 # Power
 ifeq ($(TARGET_POWER_HAL),perfmgr-lineage)
@@ -196,3 +193,11 @@ include device/nvidia/foster/dragon/dragon-init.mk
 
 # Private overlay of the tegra-x1-lineage project, optional (untracked)
 -include vendor/tegra-x1-lineage/private/product.mk
+
+# SHIELD-only features: not on the tablet product (tegra-x1-lineage,
+# a declared feature must exist: CDD 7/C-0-7)
+ifeq ($(filter %_tab,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml \
+    device/nvidia/foster/permissions/com.nvidia.feature.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nvidia.feature.xml
+endif
