@@ -23,8 +23,23 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE   := 2147483648
 ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
 # Pixel C: launched with Android 6.0 (ro.board.first_api_level)
 BOARD_SHIPPING_API_LEVEL := 23
-# Pixel C: VNR is 304 MiB (the Shields' vendor partition is 540 MiB)
-BOARD_VENDORIMAGE_PARTITION_SIZE   := 318767104
+# Pixel C: system and vendor are logical partitions in a super pool spread over APP
+# (3584 MiB, GPT: 7340032 sectors; it also holds the LP metadata) and VNR (304 MiB,
+# 622592 sectors). The images get no fixed size: each is built to its content
+# plus the reserved headroom below.
+BOARD_SYSTEMIMAGE_PARTITION_SIZE   :=
+BOARD_VENDORIMAGE_PARTITION_SIZE   :=
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 67108864
+BOARD_VENDORIMAGE_PARTITION_RESERVED_SIZE := 33554432
+BOARD_SUPER_PARTITION_BLOCK_DEVICES   := APP VNR
+BOARD_SUPER_PARTITION_METADATA_DEVICE := APP
+BOARD_SUPER_PARTITION_APP_DEVICE_SIZE := 3758096384
+BOARD_SUPER_PARTITION_VNR_DEVICE_SIZE := 318767104
+BOARD_SUPER_PARTITION_SIZE            := 4076863488
+BOARD_SUPER_PARTITION_GROUPS          := dragon_dynamic_partitions
+# super minus 4 MiB for the LP metadata (2 slots x 64 KiB, primary + backup, geometry)
+BOARD_DRAGON_DYNAMIC_PARTITIONS_SIZE  := 4072669184
+BOARD_DRAGON_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor
 # Pixel C: KERN-A and recovery are 32 MiB each (the Shields' 25.5 MiB)
 BOARD_BOOTIMAGE_PARTITION_SIZE     := 33554432
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432

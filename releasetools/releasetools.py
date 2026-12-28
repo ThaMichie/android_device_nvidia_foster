@@ -47,6 +47,10 @@ NX_PUBLIC_KEY       = '0x7e39e100d1135918ceedfe5d66e66496eed21ecb3486d72095cc0b7
 NX_BL_VERSION       = '2020.04-03755-gf4d532d00d-rev3'
 
 def FullOTA_PostValidate(info):
+  # With dynamic partitions (Pixel C) APP and VNR hold the super pool, not ext4:
+  # resize2fs on them would treat the LP metadata as a file system.
+  if info.info_dict.get("use_dynamic_partitions") == "true":
+    return
   info.script.AppendExtra(f'run_program("/system/bin/resize2fs", "{APP_PART}");')
   info.script.AppendExtra(f'run_program("/system/bin/resize2fs", "{VENDOR_PART}");')
 
