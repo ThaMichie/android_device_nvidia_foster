@@ -34,3 +34,12 @@ on late-fs
 # requests its own bandwidth.
 on boot
     write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
+
+# Sleep (tegra-x1-lineage). Android sleeps in
+# suspend-to-idle (s2idle, about 140 mA) until deep sleep (SC7, about 17 mA) passes a
+# soak on the shipping kernel. On 2026-12-08 the deep soak on build 22 panicked in round 8
+# (RCU stall: CPU0's timer stopped during deep entry), and the stock build-22
+# kernel froze in its own deep sleep twice with no watchdog reset. Deep-sleep tests
+# select it at run time (echo deep > /sys/power/mem_sleep) on a build with the SC7 firmware.
+on boot
+    write /sys/power/mem_sleep s2idle
