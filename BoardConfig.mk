@@ -74,3 +74,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/nvidia/foster/sepolicy/vendor
 BOARD_AVB_ENABLE := false
 
 include device/nvidia/t210-common/BoardConfigCommon.mk
+
+# Pixel C (dragon): three client-target buffers, as on the Pixel Tablet (tegra-x1-lineage);
+# tablet product only, a Shield TV build keeps the default
+ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+endif
