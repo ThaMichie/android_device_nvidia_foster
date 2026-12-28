@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon) vendor module blocklist (libmodprobe syntax: one "blocklist <module>" per line).
+#
+# btsdio: the BCM4354 combo chip exposes Bluetooth twice, as SDIO function 3 (class 0x02) and on the
+# UART (serial0-0, brcm,bcm43540-bt), but it is one Bluetooth core. Android uses the UART path
+# (hci_uart + btbcm, BOARD_VENDOR_KERNEL_MODULES_LOAD). If btsdio were ever loaded by a modalias
+# lookup it would bind SDIO function 3 and register a second hci device for the same core,
+# fighting the UART transport. On build 29.1 btsdio is built (CONFIG_BT_HCIBTSDIO=m, on
+# /vendor/lib/modules) and not loaded; SDIO function 3 has no driver (checked 2026-12-16).
+# Keeping the module built but blocklisted makes that state explicit; the Bluetooth hardware stays
+# fully used through the UART.
+blocklist btsdio
