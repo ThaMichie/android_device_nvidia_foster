@@ -19,3 +19,13 @@ import /vendor/etc/init/hw/init.loki_e_common.rc
 on fs
     mount_all /vendor/etc/fstab.dragon
     swapon_all /vendor/etc/fstab.dragon
+
+# Memory clock floor (tegra-x1-lineage). ACTMON scales the EMC by memory
+# traffic and the display requests its own bandwidth (kernel patch 0015), but USB
+# has no bandwidth request: below ~408 MHz the USB device controller starves and
+# stops enumerating, and with the screen off the tablet can go silent (boot-test
+# runs 48-52). Keep at least 408 MHz until USB requests bandwidth.
+# Temporary (workarounds W3): the floor moves into the power HAL, and goes once USB
+# requests its own bandwidth.
+on boot
+    write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
