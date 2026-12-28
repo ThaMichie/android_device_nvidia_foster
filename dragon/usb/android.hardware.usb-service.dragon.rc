@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+service vendor.usb-dragon /vendor/bin/hw/android.hardware.usb-service.dragon
+    interface aidl android.hardware.usb.IUsb/default
+    class hal
+    user system
+    group system
+    # reads /sys/class/typec + a uevent socket; writes only the USB data switch below. No capabilities.
+
+# The USB data switch (LineageOS deny_new_usb), so the HAL can run as system instead of root like the basic HAL.
+# Absent on a kernel without it: init logs the failed chown and the HAL answers NOT_SUPPORTED.
+on early-boot
+    chown system system /proc/sys/kernel/deny_new_usb
