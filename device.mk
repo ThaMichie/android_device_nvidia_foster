@@ -207,3 +207,6 @@ ifeq ($(TARGET_TEGRA_AUDIO_LOW_LATENCY),true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 endif
+
+# Tegra X1 Codec2 codec list additions (tegra-x1-lineage)
+include device/nvidia/foster/tegra-x1-media/tegra-x1-media.mk
