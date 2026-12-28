@@ -85,5 +85,9 @@ endif
 # (tegra-x1-lineage, tegra-x1-vulkan/tegra-x1-vulkan.mk)
 DRAGON_VULKAN ?= nvk
 ifeq ($(DRAGON_VULKAN),nvk)
+ifeq ($(filter nouveau,$(BOARD_MESA3D_VULKAN_DRIVERS)),)
 BOARD_MESA3D_VULKAN_DRIVERS += nouveau
+endif
+else
+BOARD_MESA3D_VULKAN_DRIVERS := $(filter-out nouveau,$(BOARD_MESA3D_VULKAN_DRIVERS))
 endif
