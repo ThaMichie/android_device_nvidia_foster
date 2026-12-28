@@ -32,7 +32,11 @@ include device/nvidia/t210-common/t210.mk
 # Properties
 include device/nvidia/foster/properties.mk
 
+ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
+PRODUCT_CHARACTERISTICS   := tablet
+else
 PRODUCT_CHARACTERISTICS   := tv
+endif
 PRODUCT_AAPT_PREBUILT_DPI := xxhdpi xhdpi hdpi mdpi hdpi tvdpi
 PRODUCT_AAPT_PREF_CONFIG  := xhdpi
 
