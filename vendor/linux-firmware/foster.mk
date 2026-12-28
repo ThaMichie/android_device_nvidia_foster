@@ -26,14 +26,18 @@ include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/bcm/bc
 
 # Upstream nvram's
 
-# Pixel C: only its own firmware (tegra-x1-lineage, lineage/apply.sh)
--include vendor/tegra-x1-lineage/dragon-firmware/config.mk
-ifeq ($(filter %_tab,$(TARGET_PRODUCT)),)
+# linux-firmware's Cypress BCM4354 firmware and CLM blob (from bcm4354.mk above), the
+# firmware for other boards (Shield and Jetson Wi-Fi calibration, the BCM4356 PCIe set)
+# and for USB network and Bluetooth dongles. Default true: every product keeps them; a
+# board that carries only its own firmware sets them to false.
+TARGET_FOSTER_FIRMWARE_CYPRESS_4354 ?= true
+TARGET_FOSTER_FIRMWARE_OTHER_BOARDS ?= true
+TARGET_FOSTER_FIRMWARE_USB_DONGLES ?= true
+ifneq ($(TARGET_FOSTER_FIRMWARE_CYPRESS_4354),true)
+PRODUCT_PACKAGES := $(filter-out linux_firmware_cypress-bcm4354,$(PRODUCT_PACKAGES))
+endif
+ifeq ($(TARGET_FOSTER_FIRMWARE_OTHER_BOARDS),true)
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/bcm/bcm4356.mk
-include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8152.mk
-include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8168.mk
-include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8821cu.mk
-include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8822ce.mk
 PRODUCT_COPY_FILES += \
     $(FOSTER_BCM_PATH)/bcm4354/nvram_darcy_a00.txt:$(TARGET_COPY_OUT_VENDOR)/firmware/brcm/brcmfmac4354-sdio.nvidia,p2894-0050-a08.txt \
     $(FOSTER_BCM_PATH)/bcm4354/nvram_foster_e_4354.txt:$(TARGET_COPY_OUT_VENDOR)/firmware/brcm/brcmfmac4354-sdio.nvidia,p2571-0930.txt \
@@ -45,7 +49,8 @@ PRODUCT_COPY_FILES += \
     $(EXTERNAL_BCM_PATH)/bcm4356/BCM4356A2-13d3-3488.hcd:$(TARGET_COPY_OUT_VENDOR)/firmware/brcm/BCM4356A2-13d3-3488.hcd
 PRODUCT_PACKAGES += \
     linux_firmware_brcm-bcm4354-nvidia_nvram
-else ifeq ($(DRAGON_FW_USB_DONGLES),true)
+endif
+ifeq ($(TARGET_FOSTER_FIRMWARE_USB_DONGLES),true)
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8152.mk
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8168.mk
 include device/nvidia/tegra-common/vendor/$(TARGET_TEGRA_FIRMWARE_BRANCH)/realtek/rtl8821cu.mk
