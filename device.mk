@@ -189,3 +189,6 @@ include device/nvidia/foster/tegra-x1-vulkan/tegra-x1-vulkan.mk
 
 # Pixel C (dragon) common init
 include device/nvidia/foster/dragon/dragon-init.mk
+
+# Private overlay of the tegra-x1-lineage project, optional (untracked)
+-include vendor/tegra-x1-lineage/private/product.mk

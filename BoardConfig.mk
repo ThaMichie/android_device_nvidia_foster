@@ -97,3 +97,6 @@ endif
 ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
 BOARD_VENDOR_SEPOLICY_DIRS += device/nvidia/foster/dragon/sepolicy
 endif
+
+# Private overlay of the tegra-x1-lineage project, optional (untracked)
+-include vendor/tegra-x1-lineage/private/board.mk
