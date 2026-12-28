@@ -22,6 +22,30 @@ function fetch_smaug_nvram() {
   echo "";
 }
 
+# Needed by the Pixel C (tegra-x1-lineage): its board firmware, unchanged, as
+# Google's ryu OPM8.190605.005 image has it (sha256 checked)
+function fetch_smaug_firmware() {
+  echo -n "Fetching Smaug firmware from Android Dumps...";
+
+  local base='https://dumps.tadiphone.dev/dumps/google/dragon/-/raw/ryu-user-8.1.0-OPM8.190605.005-5749003-release-keys'
+  local dir=${LINEAGE_ROOT}/${OUTDIR}/foster/external/dragon
+  mkdir -p ${dir}
+  local f sum
+  while read -r f sum; do
+    wget -q "${base}/${f}" -O "${dir}/${f##*/}.tmp" &&
+      echo "${sum}  ${dir}/${f##*/}.tmp" | sha256sum -c --status &&
+      mv "${dir}/${f##*/}.tmp" "${dir}/${f##*/}" ||
+      { rm -f "${dir}/${f##*/}.tmp"; echo -n " ${f##*/} failed"; }
+  done <<'EOF'
+system/etc/wifi/bcmdhd.cal 773338d731e14527d65638da8a5cd912ee499cdf45ea7a1aa2972e47c07bcae3
+vendor/firmware/fw_bcmdhd.bin bec227ef528812bbc9c55c4ccb3589535fe9e87601e9d29be0bcb89ef17cdfee
+vendor/firmware/bcm4350c0.hcd 76c86a2f5d935d25287bc586643c4ead5f549b565bc023be1306299712b7bb34
+vendor/firmware/rt5677_elf_vad 393b3bfd6ce6399ec0fc3e67c1930890a654e9ed9a15048040933b646a0f0306
+EOF
+
+  echo "";
+}
+
 # The previous default crashes the current firmware
 function patch_nvrams() {
   echo -n "Patching nvram default ccodes...";
@@ -63,6 +87,7 @@ function patch_tnspec() {
 }
 
 fetch_smaug_nvram;
+fetch_smaug_firmware;
 patch_nvrams;
 patch_nvblob;
 patch_jetson_dtb;
